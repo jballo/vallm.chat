@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     });
 
     const { text } = await generateText({
-      model: google("gemini-2.0-flash-lite"),
+      model: google("gemini-3.5-flash-lite"),
       system:
         "Generate a four word title that describes the message the user will provide. NO LONGER THAN FOUR WORDS",
       messages: history as ModelMessage[],
