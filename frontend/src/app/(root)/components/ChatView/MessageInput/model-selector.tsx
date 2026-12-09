@@ -110,7 +110,7 @@ const allModels = [
   {
     id: "moonshotai/kimi-k2.5",
     name: "Kimi K2.5",
-    icon: "gemini",
+    icon: "kimi",
     provider: "OpenRouter",
     capabilities: [],
   },
