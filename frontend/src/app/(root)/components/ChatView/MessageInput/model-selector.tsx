@@ -101,8 +101,8 @@ const allModels = [
     capabilities: ["reasoning", "speed"],
   },
   {
-    id: "google/gemini-2.5-flash",
-    name: "Gemini 2.5 Flash",
+    id: "google/gemini-3.8-flash",
+    name: "Gemini 3.8 Flash",
     icon: "gemini",
     provider: "OpenRouter",
     capabilities: ["image", "search", "pdf"],
