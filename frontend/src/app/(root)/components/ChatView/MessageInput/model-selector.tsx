@@ -89,7 +89,7 @@ const allModels = [
   {
     id: "mistralai/mistral-nemo",
     name: "Mistral Nemo",
-    icon: "Mistral",
+    icon: "mistral",
     provider: "OpenRouter",
     capabilities: ["multilingual"],
   },
@@ -110,7 +110,7 @@ const allModels = [
   {
     id: "moonshotai/kimi-k2.5",
     name: "Kimi K2.5",
-    icon: "gemini",
+    icon: "kimi",
     provider: "OpenRouter",
     capabilities: [],
   },
