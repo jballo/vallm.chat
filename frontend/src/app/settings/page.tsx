@@ -101,11 +101,8 @@ export default function Settings() {
           className="p-0 text-md w-6 h-6 flex"
           onClick={toggleTheme}
         >
-          {theme === "dark" ? (
-            <Sun className="text-yellow-200" />
-          ) : (
-            <Moon className="text-violet-600" />
-          )}
+          <Sun className="hidden dark:block text-yellow-200" />
+          <Moon className="block dark:hidden text-violet-600" />
         </Button>
       </div>
       {/* Body */}
