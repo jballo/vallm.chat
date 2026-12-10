@@ -14,11 +14,11 @@ interface Model {
 
 export default function Home() {
   const [selectedModel, setSelectedModel] = useState<Model>({
-    id: "meta-llama/llama-4-scout",
-    name: "LLama 4 Scout",
+    id: "meta-llama/llama-4-maverick",
+    name: "Llama 4 Maverick",
     icon: "llama",
     provider: "OpenRouter",
-    capabilities: ["multilingual", "speed"],
+    capabilities: ["multilingual", "image"],
   });
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);

@@ -80,25 +80,25 @@ interface ModelSelectorProps {
 
 const allModels = [
   {
-    id: "meta-llama/llama-4-scout",
-    name: "LLama 4 Scout",
+    id: "meta-llama/llama-4-maverick",
+    name: "Llama 4 Maverick",
     icon: "llama",
     provider: "OpenRouter",
-    capabilities: ["multilingual", "speed"],
+    capabilities: ["multilingual", "image"],
   },
   {
-    id: "mistralai/mistral-nemo",
-    name: "Mistral Nemo",
+    id: "mistralai/mistral-small-2603",
+    name: "Mistral Small 4",
     icon: "mistral",
     provider: "OpenRouter",
-    capabilities: ["multilingual"],
+    capabilities: ["multilingual", "reasoning", "image"],
   },
   {
-    id: "deepseek/deepseek-v3.2",
-    name: "DeepSeek V3.2",
+    id: "deepseek/deepseek-v4.1-flash",
+    name: "DeepSeek V4.1 Flash",
     icon: "deepseek",
     provider: "OpenRouter",
-    capabilities: ["reasoning", "speed"],
+    capabilities: ["reasoning", "speed", "image"],
   },
   {
     id: "google/gemini-3.8-flash",
@@ -108,11 +108,18 @@ const allModels = [
     capabilities: ["image", "search", "pdf"],
   },
   {
-    id: "moonshotai/kimi-k2.5",
-    name: "Kimi K2.5",
+    id: "moonshotai/kimi-k2.6",
+    name: "Kimi K2.6",
     icon: "kimi",
     provider: "OpenRouter",
-    capabilities: [],
+    capabilities: ["reasoning", "image"],
+  },
+  {
+    id: "moonshotai/kimi-k3",
+    name: "Kimi K3",
+    icon: "kimi",
+    provider: "OpenRouter",
+    capabilities: ["reasoning", "image"],
   },
 ];
 const capabilityIcons: { [key: string]: React.FC<{ className?: string }> } = {
