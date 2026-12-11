@@ -4,8 +4,9 @@ import { auth } from "@clerk/nextjs/server";
 import { fetchAction, fetchMutation } from "convex/nextjs";
 import { NextResponse } from "next/server";
 import { api } from "../../../../convex/_generated/api";
-import { consumeStream, ModelMessage, streamText } from "ai";
+import { consumeStream, streamText } from "ai";
 import { getAuthToken } from "@/app/auth";
+import { toModelMessages } from "@/lib/model-messages";
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 
 export async function POST(req: Request) {
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
       throw new Error(`${decryptedApiKey.error}`);
     }
 
-    let formattedHistory = history as ModelMessage[];
+    const formattedHistory = toModelMessages(history);
 
     const openrouter = createOpenRouter({
       apiKey: decryptedApiKey.apiKey,
