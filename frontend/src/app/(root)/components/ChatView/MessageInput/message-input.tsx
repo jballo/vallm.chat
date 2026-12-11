@@ -191,6 +191,17 @@ export default function MessageInput({
     );
 
     if (!encryptedApiKey) return;
+
+    const hasPdf = uploadedFiles.some(
+      (file) => file.mimeType === "application/pdf",
+    );
+    if (hasPdf && !selectedModel.capabilities.includes("pdf")) {
+      toast.error("PDFs not supported", {
+        description: `${selectedModel.name} can't read PDFs. Remove the PDF or pick a model that supports them.`,
+      });
+      return;
+    }
+
     setTemp("");
     setMessageLoading(true);
 
@@ -314,13 +325,13 @@ export default function MessageInput({
       <div className="flex flex-col  gap-3 max-w-4xl mx-auto">
         <div className="flex flex-row w-full gap-4">
           {uploadedFiles.map((file, index) => {
-            if (file.type === "application/pdf") {
+            if (file.mimeType === "application/pdf") {
               return (
                 <div
                   key={index}
                   className="flex flex-row items-center w-[165px] h-[50px] overflow-hidden text-xs text-white p-3 rounded-xl border-1 border-[#3a3340] gap-1"
                 >
-                  <Paperclip className="h-4 w-4" /> {file.type}
+                  <Paperclip className="h-4 w-4" /> {file.mimeType}
                 </div>
               );
             } else {
@@ -349,7 +360,11 @@ export default function MessageInput({
             {(selectedModel.capabilities.includes("image") ||
               selectedModel.capabilities.includes("pdf")) && (
               <UploadButton
-                endpoint="imageUploader"
+                endpoint={
+                  selectedModel.capabilities.includes("pdf")
+                    ? "imagePdfUploader"
+                    : "imageUploader"
+                }
                 className="ut-button:h-9 ut-button:w-9 ut-button:bg-transparent ut-allowed-content:hidden"
                 content={{
                   button({ ready }) {
