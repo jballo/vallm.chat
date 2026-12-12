@@ -8,6 +8,7 @@ import {
   OctagonXIcon,
   Paperclip,
   Send,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import { ModelSelector } from "./model-selector";
@@ -127,6 +128,12 @@ export default function MessageInput({
 
   const [message, setMessage] = useState("");
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
+
+  const handleRemoveFile = (indexToRemove: number) => {
+    setUploadedFiles((prevFiles) =>
+      prevFiles.filter((_, index) => index !== indexToRemove),
+    );
+  };
 
   const uploadImages = useMutation(api.files.uploadImages);
   const saveUserMessage = useMutation(api.messages.saveUserMessage);
@@ -318,25 +325,39 @@ export default function MessageInput({
       <div className="flex flex-col  gap-3 max-w-4xl mx-auto">
         <div className="flex flex-row w-full gap-4">
           {uploadedFiles.map((file, index) => {
+            const removeButton = (
+              <button
+                type="button"
+                onClick={() => handleRemoveFile(index)}
+                disabled={messageLoading}
+                aria-label={`Remove ${file.mimeType === "application/pdf" ? "PDF attachment" : "image attachment"}`}
+                className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-[#3a3340] bg-[#1f1f23] text-[#99a1af] hover:bg-[#3a1a2f] hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            );
+
             if (file.type === "application/pdf") {
               return (
-                <div
-                  key={index}
-                  className="flex flex-row items-center w-[165px] h-[50px] overflow-hidden text-xs text-white p-3 rounded-xl border-1 border-[#3a3340] gap-1"
-                >
-                  <Paperclip className="h-4 w-4" /> {file.type}
+                <div key={index} className="relative">
+                  <div className="flex flex-row items-center w-[165px] h-[50px] overflow-hidden text-xs text-white p-3 rounded-xl border-1 border-[#3a3340] gap-1">
+                    <Paperclip className="h-4 w-4 shrink-0" /> {file.type}
+                  </div>
+                  {removeButton}
                 </div>
               );
             } else {
               return (
-                <Image
-                  key={index}
-                  alt={file.mimeType}
-                  src={file.data}
-                  width={70} // 70 pixels
-                  height={50} // 50 pixels
-                  className="rounded-xl border-1 border-[#3a3340]"
-                />
+                <div key={index} className="relative">
+                  <Image
+                    alt={file.mimeType}
+                    src={file.data}
+                    width={70} // 70 pixels
+                    height={50} // 50 pixels
+                    className="rounded-xl border-1 border-[#3a3340]"
+                  />
+                  {removeButton}
+                </div>
               );
             }
           })}
