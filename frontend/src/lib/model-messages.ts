@@ -1,9 +1,9 @@
-import { ModelMessage } from "ai";
-import { Infer } from "convex/values";
-import { coreMessage } from "../../convex/schema/types";
+import type { ModelMessage } from "ai";
+import type { Infer } from "convex/values";
+import type { coreMessage, corePart } from "../../convex/schema/types";
 
 type StoredMessage = Infer<typeof coreMessage>;
-type StoredPart = Exclude<StoredMessage["content"], string>[number];
+type StoredPart = Infer<typeof corePart>;
 
 function toModelPart(part: StoredPart) {
   if (part.type === "text") return part;
