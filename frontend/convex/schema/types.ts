@@ -17,10 +17,9 @@ export const coreFilePart = v.object({
   mimeType: v.string(),
 });
 
-export const coreContent = v.union(
-  v.string(),
-  v.array(v.union(coreTextPart, coreImagePart, coreFilePart))
-);
+export const corePart = v.union(coreTextPart, coreImagePart, coreFilePart);
+
+export const coreContent = v.union(v.string(), v.array(corePart));
 
 // const modelMessage = v.object({
 //   role: v.union(
